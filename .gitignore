@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Векторы MIRACL и файлы индексов FAISS. Собирает 4_faiss_compare.py.
+data/faiss/
+
+# Векторы и файлы Chroma/Qdrant. Собирает 6_vector_db_compare.py.
+data/vectordb/chroma/
+data/vectordb/qdrant/
+data/vectordb/*.npy
+
+# Срез MIRACL для реранкинга и векторы e5. Собирает 8_rerank_compare.py.
+data/rerank/
+
+# Векторы магазина для query expansion / HyDE. Собирает 9_query_transform.py.
+data/query_transform/*.npy
+
+# Векторы корпуса сетевого оборудования. Собирает 10_generation_hybrid.py.
+data/generation/*.npy

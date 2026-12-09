@@ -1,0 +1,76 @@
+# Версии из урока «Документы на вход». На этом наборе собран пример 1_ingest_compare.py.
+# pymupdf ставится вместе с pymupdf4llm и должен совпадать с ним по номеру.
+pymupdf==1.27.2.3
+pymupdf4llm==1.27.2.3
+pdfplumber==0.11.9
+beautifulsoup4==4.14.3
+lxml==6.1.1
+trafilatura==2.0.0
+charset-normalizer==3.4.7
+ftfy==6.3.1
+
+# Урок «Чанкинг». Пример 2_chunking_compare.py.
+tiktoken==0.13.0
+razdel==0.5.0
+chonkie==1.6.7
+langchain-text-splitters==1.1.2
+semantic-text-splitter==0.29.0
+# Модель semantic-чанкера chonkie. Без пакета раздел 7 скрипта сообщит, что пропущен.
+model2vec==0.12.1
+
+# Урок «Sentence embeddings». Пример 2_embeddings_compare.py.
+# torch — колёса macOS (MPS), не сборка cu121 с ВМ урока.
+# transformers новее урочного 4.46.3: тот пин требует tokenizers<0.21
+# и ломает model2vec из урока про чанкинг. sentence-transformers 5.5.1
+# принимает transformers до 6.
+torch==2.6.0
+sentence-transformers==5.5.1
+transformers==5.27.0
+numpy==2.1.3
+
+# Урок «FAISS». Пример 4_faiss_compare.py. Индекс считается на CPU.
+# Корпус читается gzip-ом через huggingface_hub, без пакета datasets:
+# его импорт требует lzma, а pyenv-сборка Python на этой машине без _lzma.
+faiss-cpu==1.14.3
+
+# Урок «Chroma и Qdrant». Пример 6_vector_db_compare.py.
+# Qdrant без Docker открывается локальной папкой; если сервер слушает 6333, клиент идёт туда.
+chromadb==1.5.9
+qdrant-client==1.20.0
+
+# Урок «Retrieval-пайплайн». Пример 7_retrieval_pipeline.py.
+# Считает на уже стоящих sentence-transformers и chromadb, без отдельного пина.
+
+# Урок «Bi-encoder vs cross-encoder». Пример 8_rerank_compare.py.
+# CrossEncoder входит в sentence-transformers. Срез MIRACL читается через pyarrow,
+# его приносит chromadb. Пакет datasets по-прежнему не нужен.
+
+# Урок «Трансформация запросов». Пример 9_query_transform.py.
+# На ВМ урока текст пишет Qwen3.5-4B через llama.cpp. Здесь сервера нет,
+# генерация идёт локальной Qwen2.5-1.5B из кэша Hugging Face через transformers.
+
+# Урок «Генерация ответа и гибридный поиск». Пример 10_generation_hybrid.py.
+rank-bm25==0.2.2
+
+# Урок «Сборка RAG на LangChain». Пример 11_langchain_rag.py.
+# langchain-text-splitters==1.1.2 уже стоит с урока про чанкинг и тянет
+# langchain-core 1.9.2. Пин урока 1.4.9 сюда не возвращаем: это откат.
+# langchain-huggingface 1.2.2 в своих зависимостях требует huggingface-hub<2,
+# пакет поставлен без зависимостей, чтобы не сдвинуть hub 2.6.0,
+# transformers 5.27.0, sentence-transformers 5.5.1 и numpy 2.1.3.
+pypdf==6.14.2
+langchain-chroma==1.1.0
+langchain-huggingface==1.2.2
+langchain-openai==1.3.3
+
+# Урок «Метрики retrieval». Пример 12_retrieval_metrics.py.
+# Считает на уже стоящих sentence-transformers и numpy. Формулы написаны
+# руками: precision@K, recall@K, MRR и зазор до потолка.
+
+# Урок «Метрики генерации и LLM-as-judge». Пример 13_generation_judge.py.
+# ROUGE-L и BLEU считаются по словам, без rouge-score: его токенизатор
+# обнуляет кириллицу. Судья — локальная Qwen2.5-1.5B. ragas не ставится.
+
+# Урок «Итоговый анализ RAG». Пример 14_rag_report.py.
+# pandas уже стоит и только сводит таблицу. Бутстрап — numpy.
+# ragas, deepeval и trulens не ставятся: метрики написаны в utils/rag_profile.py.
